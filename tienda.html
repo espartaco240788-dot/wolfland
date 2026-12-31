@@ -1,0 +1,218 @@
+﻿
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda - WOLFLAND AR/MR</title>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0b0b0b;
+            background-image: url("image1.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #00ff00;
+            font-family: sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+        .contenedor-principal {
+            background-color: rgba(11, 11, 11, 0.85);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid #6a0dad;
+            box-shadow: 0 0 25px rgba(106, 13, 173, 0.8);
+        }
+        h1 {
+            font-family: 'Creepster', cursive;
+            font-size: 3.5rem;
+            letter-spacing: 3px;
+            text-shadow: 0 0 15px #6a0dad, 2px 2px 4px #ff6600;
+            margin-bottom: 20px;
+        }
+        .logo-principal {
+            max-width: 250px;
+            height: auto;
+            margin-bottom: 15px;
+            border-radius: 50%;
+            border: 2px solid #00ff00;
+            box-shadow: 0 0 15px #00ff00;
+        }
+        .banner-inicio {
+            width: 100%;
+            max-width: 700px;
+            height: auto;
+            border-radius: 12px;
+            border: 2px solid #ff6600;
+            margin: 15px auto;
+            display: block;
+        }
+        .seccion-tienda {
+            margin: 30px 0;
+        }
+        .seccion-tienda img {
+            width: 300px;
+            border-radius: 12px;
+            border: 2px solid #6a0dad;
+            box-shadow: 0 0 20px rgba(106, 13, 173, 0.6);
+        }
+
+        /* --- EFECTO SLIMER VERDE FLUORESCENTE --- */
+        .reproductor-slimer {
+            position: relative;
+            background: linear-gradient(180deg, #1a4d00 0%, #39ff14 50%, #00cc00 100%);
+            border: 3px solid #aaff00;
+            border-radius: 25px 25px 35px 35px;
+            padding: 18px 20px 22px 20px;
+            max-width: 360px;
+            margin: 30px auto 45px auto;
+            box-shadow: 0 0 25px #39ff14, inset 0 0 15px #ccff00;
+            animation: pulso-slimer 2.5s infinite alternate;
+        }
+        .reproductor-slimer p {
+            font-family: 'Creepster', cursive;
+            font-size: 1.5rem;
+            letter-spacing: 1.5px;
+            color: #0b0b0b;
+            text-shadow: 0 0 8px #ccff00, 1px 1px 0px #ffffff;
+            margin: 0 0 12px 0;
+        }
+        /* Transforma la barra blanca de audio a verde neón oscuro */
+        .reproductor-slimer audio {
+            width: 100%;
+            height: 40px;
+            border-radius: 20px;
+            filter: invert(100%) hue-rotate(85deg) saturate(500%) brightness(1.1);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
+        }
+        /* Gotas de baba escurriendo */
+        .gota {
+            position: absolute;
+            background: linear-gradient(180deg, #00cc00, #39ff14);
+            border-radius: 0 0 50% 50%;
+            box-shadow: 0 4px 10px #39ff14;
+            animation: goteo 3s infinite ease-in-out;
+        }
+        .gota-1 {
+            width: 14px;
+            height: 22px;
+            bottom: -18px;
+            left: 45px;
+        }
+        .gota-2 {
+            width: 18px;
+            height: 30px;
+            bottom: -26px;
+            left: 160px;
+            animation-delay: 1s;
+        }
+        .gota-3 {
+            width: 12px;
+            height: 18px;
+            bottom: -15px;
+            right: 55px;
+            animation-delay: 1.8s;
+        }
+
+        @keyframes pulso-slimer {
+            0% { box-shadow: 0 0 18px #39ff14, inset 0 0 10px #aaff00; }
+            100% { box-shadow: 0 0 35px #39ff14, 0 0 15px #ccff00, inset 0 0 20px #ffffff; }
+        }
+        @keyframes goteo {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(1.35); }
+        }
+        /* --------------------------------------- */
+
+        .btn-volver {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 25px;
+            background-color: #6a0dad;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            border: 2px solid #00ff00;
+            transition: 0.3s;
+        }
+        .btn-volver:hover {
+            background-color: #00ff00;
+            color: #0b0b0b;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor-principal">
+        <img src="lobo.jpg" alt="Logo Wolf Land" class="logo-principal">
+
+        <h1>TIENDA WOLF LAND</h1>
+
+        <img src="image4.jpg" alt="Banner Tienda" class="banner-inicio">
+
+        <div class="seccion-tienda">
+            <img src="alex.jpg" alt="Referencia Wolf Land">
+            <h2>Galería de Arte y Tienda Oficial</h2>
+            <p>Próximamente piezas exclusivas y productos oficiales de WOLFLAND AR/MR.</p>
+        </div>
+
+        <!-- Reproductor estilo Slimer -->
+        <div class="reproductor-slimer">
+            <p>WolfLand Radio - Arma tu atmósfera</p>
+            <audio controls>
+                <source src="musica.mp3" type="audio/mpeg">
+                Tu navegador no soporta el elemento de audio.
+            </audio>
+            <div class="gota gota-1"></div>
+            <div class="gota gota-2"></div>
+            <div class="gota gota-3"></div>
+        </div>
+
+        <a href="index.html" class="btn-volver">Regresar al Inicio</a>
+<section id="artes-dragonicas">
+    <h2>Artes Dragónicas</h2>
+    <p>Bienvenidos a la galería de artes dragónicas. Cada dragón es una creación 100% personal y tiene distintos precios. A continuación les mostraré algunos de los dragones. Si no encuentras el tuyo, puedes mandarme el diseño y con gusto lo hacemos.</p>
+    <div class="galeria-dragones">
+<div id="igor-chat-seccion" style="margin-top: 24px; padding: 14px; background: #111111; border: 1px solid #00FF00; border-radius: 8px; text-align: center;">
+  <img src="image2.jpg" alt="Igor" style="max-width: 120px; border-radius: 6px; display: block; margin: 0 auto 10px;">
+  <p style="color: #00FF00; margin: 0 0 10px;">Igor está listo para ayudarte con los dragones.</p>
+  <button type="button" onclick="if (window.$crisp) { $crisp.push(['do', 'chat:open']); }" style="background: #000000; color: #00FF00; border: 1px solid #00FF00; padding: 8px 14px; cursor: pointer;">
+    Abrir chat con Igor
+<div style="margin-top: 25px; text-align: center;">
+  <a href="https://wa.me/525537488503?text=Hola,%20me%20interesa%20comprar" target="_blank" style="
+    display: inline-block;
+    padding: 15px 30px;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    color: #0d1f0d;
+    text-decoration: none;
+    background: linear-gradient(145deg, #76ff03, #00e676, #32cb00);
+    border: 3px solid #ccff90;
+    border-radius: 30px 10px 30px 10px;
+    box-shadow: 0 0 15px #76ff03, 0 0 30px #00e676, inset 0 0 10px rgba(255,255,255,0.6);
+    text-shadow: 0 1px 2px rgba(255,255,255,0.7);
+    transition: transform 0.2s;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    Si deseas comprar, dale click aquí (WhatsApp)
+  </a>
+</div>
+  </button>
+</div>
+
+<embed src="dragones1.pdf#toolbar=0" type="application/pdf" width="100%" height="600px">
+
+     <a href="dragones1.pdf" target="_blank">Ver PDF</a>
+
+    </div>
+</section>
+    </div>
+
+</body>
+</html>
