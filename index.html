@@ -6,6 +6,12 @@
   <title>WOLFLAND AR/MR</title>
   <link href=https://fonts.googleapis.com/css2?family=crepster&display=swap"  rel="stylesheet">
   <style>
+.protegida {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
 #pantalla-inicio {
   position: fixed;
   inset: 0;
@@ -241,19 +247,19 @@ height: 54px;
 
 <div id="pantalla-inicio">
   <div class="espiral-portal">
-    <img src="wolfland.jpg" alt="Logo de inicio">
+    <img src="wolfland.jpg" class="protegida" alt="Logo de inicio">
   </div>
 </div>
 
-<div id="igor-chat"><img src="image2.jpg" alt="igor" width="200"><p style="color:#ff6600; text-shadow: 2px 2px 4px rgba(128, 0, 128, 0.8); background: rgba(0,0,0,0.8);"> Hola, soy Edgar higor de gongora y gongora te doy la bienvenida a este escalofriante lugar donde aremos experimentos. ciencia, y monstruos, hahaha me ayudas a crear uno? bueno que va estoy aqui para ayudarte</p></div>
+<div id="igor-chat"><img src="image2.jpg" class="protegida" alt="igor" width="200"><p style="color:#ff6600; text-shadow: 2px 2px 4px rgba(128, 0, 128, 0.8); background: rgba(0,0,0,0.8);"> Hola, soy Edgar higor de gongora y gongora te doy la bienvenida a este escalofriante lugar donde aremos experimentos. ciencia, y monstruos, hahaha me ayudas a crear uno? bueno que va estoy aqui para ayudarte</p></div>
 <h1>BIENVENIDOS A WOLFLAND AR/MR</h1>
-<img src="wolfland.jpg" alt="Bienvenida Wolf Land" style="max-width: 300px; width: 100%; height: auto; display: block; margin: 16px auto;">
+<img src="wolfland.jpg" class= "protegida" alt="Bienvenida Wolf Land" style="max-width: 300px; width: 100%; height: auto; display: block; margin: 16px auto;">
 <p>Un espacio que te proporciona cultura general, arte y mucho mas</p>
-    <div style="text-align: center;"> <img src="alex.jpg" width="300"> <br/> <br/> <img src="lobo.jpg" alt="logo" width="550"> <div/>
+    <div style="text-align: center;"> <img src="alex.jpg" class="protegida" width="300"> <br/> <br/> <img src="lobo.jpg" src="lobo.jpg" class= "protegida" alt="logo" width="550"> <div/>
 
 <br><br>
 <a href="https://open.spotify.com/show/72pxeZ8t4fUJNJyEt20erZ"target="_blank"><button style=background-color:#000000;color:#00FF00;border:2px solid #800080;"> <img src="paranormal.jpg" width=200></button></a>
- <a href="tienda.html"> <img src= "image4.jpg" alt="Tienda" width="200"> 
+ <a href="tienda.html"> <img src= "image4.jpg" src="image4.jpg" class="protegida" alt="Tienda" width="200"> 
  </a>
 
 <br><br>
@@ -266,7 +272,7 @@ height: 54px;
         <h3 style="color: #0b0b0b; text-shadow: 0 0 8px #ccff00, 1px 1px 0px #ffffff; font-family: sans-serif; font-weight: bold; margin: 0 0 10px 0;">
             BIENVENIDOS DALE PLAY A LA MUSICA <span style="color: #0b0b0b;">arma tu atmósfera</span>
         </h3>
-        <audio id="reproductor" controls autoplay style="width: 100%; height: 50px;">
+        <audio id="reproductor" controlsList="nodownload" controls autoplay style="width: 100%; height: 50px;">
   
   <source src="la bestia.mp3" type="audio/mpeg">
 </audio>
