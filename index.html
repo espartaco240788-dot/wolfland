@@ -2,22 +2,255 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=devicedashwidth, initialdashscale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>WOLFLAND AR/MR</title>
   <link href=https://fonts.googleapis.com/css2?family=crepster&display=swap"  rel="stylesheet">
   <style>
+#pantalla-inicio {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #2d0a4e 0%, #091a14 70%, #050507 100%);
+  animation: desaparecerPortal 1s ease forwards 3.2s;
+  pointer-events: none;
+}
+
+.espiral-portal {
+  position: relative;
+  width: min(85vw, 85vh);
+  height: min(85vw, 85vh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.espiral-portal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    #19e68c 0deg 18deg,
+    #7b2cbf 18deg 36deg,
+    #0d3b2e 36deg 54deg,
+    #3c096c 54deg 72deg
+  );
+  -webkit-mask-image: radial-gradient(circle, transparent 22%, #000 42%, #000 72%, transparent 100%);
+  mask-image: radial-gradient(circle, transparent 22%, #000 42%, #000 72%, transparent 100%);
+  animation: girarEspiral 4.5s linear infinite;
+}
+
+.espiral-portal img {
+  position: relative;
+  z-index: 2;
+  width: 42%;
+  height: 42%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+@keyframes girarEspiral {
+  from {
+    transform: rotate(0deg) scale(1);
+  }
+  to {
+    transform: rotate(720deg) scale(1.15);
+  }
+}
+
+@keyframes desaparecerPortal {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.08);
+    visibility: hidden;
+  }
+}
+
+
   #igor-chat{ position:fixed;
 bottom:20px; right:20px;
 width:300px; height:250px; background-image: url("image1.jpg");}
-</style>
+<img src="wolfland.jpg" alt="Bienvenida Wolf Land" style="max-width: 300px; width: 100%; height: auto; display: block; margin: 16px auto;">
+/* Contenedor de bichos en el fondo */
+#fondo-bichos {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Para que los clics pasen de largo */
+  z-index: 1000; /* Se mantiene atrás de tu contenido */
+  overflow: hidden;
+}
+
+.bicho {
+width:50px;
+height:50px;
+  position: absolute;
+  font-size: 24px;
+  user-select: none;
+  opacity: 0.85;
+}
+
+/* Colores fluorescentes */
+.verde {
+  filter: hue-rotate(85deg) saturate(5) brightness(1.4) drop-shadow(0 0 8px #39ff14);
+}
+
+.naranja {
+  filter: hue-rotate(-15deg) saturate(5) brightness(1.3) drop-shadow(0 0 8px #ff6600);
+}
+
+/* Formas de los bichos */
+.bicho-1 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='34' r='10' fill='%2339ff14'/%3E%3Ccircle cx='32' cy='22' r='6' fill='%2339ff14'/%3E%3Cpath d='M24 28L8 14M23 33L5 28M24 38L8 46M27 42L16 58M40 28L56 14M41 33L59 28M40 38L56 46M37 42L48 58' stroke='%2339ff14' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 0 8px #39ff14);
+}
+
+.bicho-2 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='35' rx='11' ry='17' fill='%23ff6a00'/%3E%3Cpath d='M24 22L14 8M40 22L50 8M22 29L8 24M22 36L6 38M24 43L10 52M42 29L56 24M42 36L58 38M40 43L54 52' stroke='%23ff6a00' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 0 8px #ff6a00);
+}
+
+.bicho-3 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M10 42 Q20 20 32 36 T54 28' stroke='%23a6ff00' stroke-width='9' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 0 8px #a6ff00);
+}
+SVG namespace
 
 
-    
+/* Rutas de movimiento */
+/* Rutas de movimiento */
+.bicho-1 {
+  animation: caminar-arana 12s linear infinite;
+}
+
+.bicho-2 {
+  animation: correr-cucaracha 8s linear infinite;
+}
+
+.bicho-3 {
+  animation: arrastrar-gusano 18s linear infinite;
+}
+
+@keyframes caminar-arana {
+  0% { transform: translate(-60px, 40px) rotate(10deg); }
+  50% { transform: translate(55vw, 180px) rotate(-12deg); }
+  100% { transform: translate(110vw, 420px) rotate(8deg); }
+}
+
+@keyframes correr-cucaracha {
+  0% { transform: translate(-80px, 320px) rotate(0deg); }
+  50% { transform: translate(45vw, 80px) rotate(180deg); }
+  100% { transform: translate(110vw, 260px) rotate(360deg); }
+}
+
+@keyframes arrastrar-gusano {
+  0% { transform: translate(-60px, 120px) scaleX(1); }
+  50% { transform: translate(50vw, 340px) scaleX(-1); }
+  100% { transform: translate(110vw, 160px) scaleX(1); }
+}
+
+.arana-1 {
+  animation: caminar-arana 18s linear infinite;
+}
+
+.cucaracha-1 {
+  animation: correr-cucaracha 12s linear infinite;
+  animation-delay: 2s;
+}
+
+.gusano-1 {
+  animation: arrastrar-gusano 22s ease-in-out infinite;
+  animation-delay: 4s;
+}
+
+.arana-2 {
+  animation: caminar-arana-2 20s linear infinite;
+  animation-delay: 6s;
+}
+
+@keyframes caminar-arana {
+  0%   { top: 15%; left: -5%; transform: rotate(90deg); }
+  50%  { top: 45%; left: 50%; transform: rotate(110deg); }
+  100% { top: 80%; left: 105%; transform: rotate(85deg); }
+}
+
+@keyframes correr-cucaracha {
+  0%   { top: 85%; left: 105%; transform: rotate(-90deg); }
+  40%  { top: 60%; left: 60%; transform: rotate(-70deg); }
+  100% { top: 20%; left: -5%; transform: rotate(-100deg); }
+}
+
+@keyframes arrastrar-gusano {
+  0%   { top: 75%; left: -5%; transform: rotate(0deg); }
+  50%  { top: 70%; left: 50%; transform: rotate(10deg); }
+  100% { top: 78%; left: 105%; transform: rotate(-5deg); }
+}
+
+@keyframes caminar-arana-2 {
+  0%{
+top:-5%;
+left:75%;}
+100%{
+top:105%;
+left:25%;
+transform:rotate(200deg);
+}
+height: 54px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
+}
+
+/* Araña fluorescente verde */
+.bicho-1 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='34' r='10' fill='%2339ff14'/%3E%3Ccircle cx='32' cy='22' r='6' fill='%2339ff14'/%3E%3Cpath d='M24 28L8 14M23 33L5 28M24 38L8 46M27 42L16 58M40 28L56 14M41 33L59 28M40 38L56 46M37 42L48 58' stroke='%2339ff14' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 0 8px #39ff14);
+  animation: caminar-arana-2 9s linear infinite;
+}
+
+/* Cucaracha fluorescente naranja */
+.bicho-2 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='35' rx='11' ry='17' fill='%23ff6a00'/%3E%3Cpath d='M24 22L14 8M40 22L50 8M22 29L8 24M22 36L6 38M24 43L10 52M42 29L56 24M42 36L58 38M40 43L54 52' stroke='%23ff6a00' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+  filter: hue-rotate(10deg) drop-shadow(0 0 8px #ff6a00);
+  animation: correr_cucaracha 6.5s linear infinit;
+}
+</style> 
+ 
+  
 <body style="background-color:#0b0b0b; color:#00FF00;backgroundrepeat no- repeat; background-size:cover; text-align: center; font- family: sans- serif; margin: 0; padding: 20px; background-image: url('image1.jpg');">
+<div id="fondo-bichos" aria-hidden="true">
+  <span class="bicho bicho-1"></span>
+  <span class="bicho bicho-2"></span>
+  <span class="bicho bicho-3"></span>
+</div>
+
+<div id="pantalla-inicio">
+  <div class="espiral-portal">
+    <img src="wolfland.jpg" alt="Logo de inicio">
+  </div>
+</div>
+
 <div id="igor-chat"><img src="image2.jpg" alt="igor" width="200"><p style="color:#ff6600; text-shadow: 2px 2px 4px rgba(128, 0, 128, 0.8); background: rgba(0,0,0,0.8);"> Hola, soy Edgar higor de gongora y gongora te doy la bienvenida a este escalofriante lugar donde aremos experimentos. ciencia, y monstruos, hahaha me ayudas a crear uno? bueno que va estoy aqui para ayudarte</p></div>
 <h1>BIENVENIDOS A WOLFLAND AR/MR</h1>
+<img src="wolfland.jpg" alt="Bienvenida Wolf Land" style="max-width: 300px; width: 100%; height: auto; display: block; margin: 16px auto;">
 <p>Un espacio que te proporciona cultura general, arte y mucho mas</p>
     <div style="text-align: center;"> <img src="alex.jpg" width="300"> <br/> <br/> <img src="lobo.jpg" alt="logo" width="550"> <div/>
+
 <br><br>
 <a href="https://open.spotify.com/show/72pxeZ8t4fUJNJyEt20erZ"target="_blank"><button style=background-color:#000000;color:#00FF00;border:2px solid #800080;"> <img src="paranormal.jpg" width=200></button></a>
  <a href="tienda.html"> <img src= "image4.jpg" alt="Tienda" width="200"> 
@@ -52,6 +285,7 @@ width:300px; height:250px; background-image: url("image1.jpg");}
 </script>
 
 <script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="849ab133-4e83-4cea-9161-ad3fe8fc189f";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
+<script>window.addEventListener("load",function(){setTimeout(function(){const s=document.getElementById("pantalla-inicio");if(s)s.classList.add("oculto");},4500);});</script>
 </body>
 </html> 
 
